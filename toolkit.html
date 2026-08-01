@@ -1,177 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cyber Toolkit | Hackathon 2026</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
     }
 
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: #020617;
-      color: white;
-      min-height: 100vh;
-      overflow-x: hidden;
-      padding: 40px 20px;
+    body{
+      font-family:Arial, sans-serif;
+      background:#020617;
+      color:white;
+      min-height:100vh;
+      padding:40px 20px;
     }
 
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.18), transparent 25%),
-        radial-gradient(circle at 80% 30%, rgba(6, 182, 212, 0.15), transparent 25%),
-        radial-gradient(circle at 50% 80%, rgba(124, 58, 237, 0.12), transparent 25%);
-      z-index: -1;
+    .container{
+      max-width:900px;
+      margin:auto;
     }
 
-    .container {
-      max-width: 900px;
-      margin: auto;
+    .hero{
+      background:#111827;
+      border:1px solid #334155;
+      border-radius:24px;
+      padding:32px;
+      text-align:center;
+      margin-bottom:28px;
     }
 
-    .hero {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 28px;
-      padding: 32px;
-      text-align: center;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      margin-bottom: 28px;
+    .hero h1{
+      font-size:2.3rem;
+      color:#93c5fd;
+      margin-bottom:12px;
     }
 
-    .hero h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.4rem;
-      margin-bottom: 14px;
-      color: #bfdbfe;
+    .hero p{
+      color:#cbd5e1;
+      line-height:1.6;
     }
 
-    .hero p {
-      color: #94a3b8;
-      max-width: 680px;
-      margin: auto;
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
+    .card{
+      background:#111827;
+      border:1px solid #334155;
+      border-radius:20px;
+      padding:24px;
     }
 
-    .card {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 24px;
-      padding: 24px;
-      backdrop-filter: blur(18px);
-      transition: .25s;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    .card h2{
+      margin-bottom:10px;
+      color:#e2e8f0;
     }
 
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(96, 165, 250, 0.35);
-      box-shadow: 0 24px 48px rgba(37, 99, 235, 0.22);
+    .card p{
+      color:#cbd5e1;
+      margin-bottom:16px;
+      line-height:1.5;
     }
 
-    .card h2 {
-      margin-bottom: 10px;
-      color: #e2e8f0;
+    input{
+      width:100%;
+      padding:14px 16px;
+      border-radius:14px;
+      border:1px solid #475569;
+      background:#0f172a;
+      color:white;
+      margin-bottom:16px;
+      outline:none;
     }
 
-    .card p {
-      color: #94a3b8;
-      margin-bottom: 18px;
+    input::placeholder{
+      color:#94a3b8;
     }
 
-    input {
-      width: 100%;
-      padding: 15px 16px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: white;
-      font-size: 1rem;
-      margin-bottom: 16px;
-      outline: none;
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background:#2563eb;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.2s;
     }
 
-    input::placeholder {
-      color: #64748b;
+    button:hover{
+      background:#1d4ed8;
     }
 
-    button {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
-      color: white;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: .25s;
-      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.28);
+    .result{
+      margin-top:16px;
+      padding:16px;
+      border-radius:14px;
+      background:#0f172a;
+      border:1px solid #334155;
+      display:none;
+      line-height:1.6;
+      word-break:break-word;
     }
 
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.4);
+    .back{
+      text-align:center;
+      margin-top:28px;
     }
 
-    .result {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: none;
-      line-height: 1.7;
-      color: #e2e8f0;
+    .back a{
+      color:#93c5fd;
+      text-decoration:none;
     }
 
-    .back {
-      text-align: center;
-      margin-top: 24px;
-    }
-
-    .back a {
-      display: inline-block;
-      text-decoration: none;
-      color: white;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 12px 18px;
-      border-radius: 14px;
-      transition: .2s;
-    }
-
-    .back a:hover {
-      background: rgba(255, 255, 255, 0.12);
-      transform: translateY(-2px);
-    }
-
-    @media (max-width:760px) {
-      .grid {
-        grid-template-columns: 1fr;
+    @media(max-width:760px){
+      .grid{
+        grid-template-columns:1fr;
       }
 
-      .hero h1 {
-        font-size: 2rem;
+      .hero h1{
+        font-size:2rem;
       }
     }
   </style>
@@ -185,6 +141,7 @@
       <h1>🛡 Cyber Security Toolkit</h1>
       <p>
         Analyze suspicious websites and file hashes using VirusTotal integration.
+        This toolkit complements the Cybersecurity Awareness Game with practical threat verification tools.
       </p>
     </section>
 
@@ -194,7 +151,11 @@
         <h2>🌐 URL Scanner</h2>
         <p>Check whether a website looks suspicious before opening it.</p>
 
-        <input type="text" id="urlInput" placeholder="https://example.com">
+        <input
+          type="text"
+          id="urlInput"
+          placeholder="https://example.com"
+        >
 
         <button onclick="scanURL()">Analyze URL</button>
 
@@ -205,7 +166,11 @@
         <h2>🔑 Hash Checker</h2>
         <p>Search MD5 or SHA256 hashes against VirusTotal reputation data.</p>
 
-        <input type="text" id="hashInput" placeholder="Paste MD5 or SHA256 hash">
+        <input
+          type="text"
+          id="hashInput"
+          placeholder="Paste MD5 or SHA256 hash"
+        >
 
         <button onclick="scanHash()">Search Hash</button>
 
@@ -220,6 +185,103 @@
 
   </div>
 
-</body>
+  <script>
 
+    async function scanURL() {
+
+      const url = document.getElementById('urlInput').value.trim();
+      const result = document.getElementById('urlResult');
+
+      if (!url) {
+        result.style.display = 'block';
+        result.innerHTML = '⚠️ Please enter a URL';
+        return;
+      }
+
+      result.style.display = 'block';
+      result.innerHTML = '⏳ Analyzing URL...';
+
+      try {
+
+        const response = await fetch('/api/scan-url', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ url })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          result.innerHTML = `❌ ${data.error || 'Failed to analyze URL'}`;
+          return;
+        }
+
+        result.innerHTML = `
+          <strong style="color:#4ade80;">✅ URL submitted successfully</strong><br>
+          VirusTotal has started the analysis.<br><br>
+          <small>ID: ${data.data.id}</small>
+        `;
+
+      } catch (error) {
+
+        result.innerHTML = '❌ Failed to contact VirusTotal';
+
+      }
+
+    }
+
+    async function scanHash() {
+
+      const hash = document.getElementById('hashInput').value.trim();
+      const result = document.getElementById('hashResult');
+
+      if (!hash) {
+        result.style.display = 'block';
+        result.innerHTML = '⚠️ Please enter a hash';
+        return;
+      }
+
+      result.style.display = 'block';
+      result.innerHTML = '⏳ Searching hash...';
+
+      try {
+
+        const response = await fetch(
+          `/api/scan-hash?hash=${encodeURIComponent(hash)}`
+        );
+
+        const data = await response.json();
+
+        if (response.status === 404) {
+          result.innerHTML = '❌ Hash not found in VirusTotal';
+          return;
+        }
+
+        if (!response.ok) {
+          result.innerHTML = `❌ ${data.error || 'Error searching hash'}`;
+          return;
+        }
+
+        const stats = data.data.attributes.last_analysis_stats;
+
+        result.innerHTML = `
+          <strong style="color:#4ade80;">🔑 Hash Found</strong><br><br>
+          🚨 Malicious: <b>${stats.malicious}</b><br>
+          ⚠️ Suspicious: <b>${stats.suspicious}</b><br>
+          ✅ Harmless: <b>${stats.harmless}</b>
+        `;
+
+      } catch (error) {
+
+        result.innerHTML = '❌ Error searching hash';
+
+      }
+
+    }
+
+  </script>
+
+</body>
 </html>
