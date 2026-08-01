@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cyber Toolkit | Hackathon 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     *{
@@ -13,11 +17,23 @@
     }
 
     body{
-      font-family:Arial, sans-serif;
+      font-family:'Poppins',sans-serif;
       background:#020617;
       color:white;
       min-height:100vh;
+      overflow-x:hidden;
       padding:40px 20px;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at 20% 20%,rgba(37,99,235,0.18),transparent 25%),
+        radial-gradient(circle at 80% 30%,rgba(6,182,212,0.15),transparent 25%),
+        radial-gradient(circle at 50% 80%,rgba(124,58,237,0.12),transparent 25%);
+      z-index:-1;
     }
 
     .container{
@@ -26,23 +42,28 @@
     }
 
     .hero{
-      background:#111827;
-      border:1px solid #334155;
-      border-radius:24px;
+      background:rgba(15,23,42,0.78);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:28px;
       padding:32px;
       text-align:center;
+      backdrop-filter:blur(18px);
+      box-shadow:0 24px 60px rgba(0,0,0,0.45);
       margin-bottom:28px;
     }
 
     .hero h1{
-      font-size:2.3rem;
-      color:#93c5fd;
-      margin-bottom:12px;
+      font-family:'Orbitron',sans-serif;
+      font-size:2.4rem;
+      margin-bottom:14px;
+      color:#bfdbfe;
     }
 
     .hero p{
-      color:#cbd5e1;
-      line-height:1.6;
+      color:#94a3b8;
+      max-width:680px;
+      margin:auto;
+      line-height:1.7;
     }
 
     .grid{
@@ -52,10 +73,19 @@
     }
 
     .card{
-      background:#111827;
-      border:1px solid #334155;
-      border-radius:20px;
+      background:rgba(15,23,42,0.78);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:24px;
       padding:24px;
+      backdrop-filter:blur(18px);
+      transition:.25s;
+      box-shadow:0 18px 40px rgba(0,0,0,0.35);
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(96,165,250,0.35);
+      box-shadow:0 24px 48px rgba(37,99,235,0.22);
     }
 
     .card h2{
@@ -64,64 +94,80 @@
     }
 
     .card p{
-      color:#cbd5e1;
-      margin-bottom:16px;
-      line-height:1.5;
+      color:#94a3b8;
+      margin-bottom:18px;
+      line-height:1.6;
     }
 
     input{
       width:100%;
-      padding:14px 16px;
-      border-radius:14px;
-      border:1px solid #475569;
-      background:#0f172a;
+      padding:15px 16px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.05);
       color:white;
+      font-size:1rem;
       margin-bottom:16px;
       outline:none;
     }
 
     input::placeholder{
-      color:#94a3b8;
+      color:#64748b;
     }
 
     button{
       width:100%;
-      padding:14px;
+      padding:15px;
       border:none;
-      border-radius:14px;
-      background:#2563eb;
+      border-radius:16px;
+      background:linear-gradient(135deg,#2563eb,#06b6d4);
       color:white;
-      font-weight:bold;
+      font-size:1rem;
+      font-weight:700;
       cursor:pointer;
-      transition:0.2s;
+      transition:.25s;
+      box-shadow:0 14px 30px rgba(37,99,235,0.28);
     }
 
     button:hover{
-      background:#1d4ed8;
+      transform:translateY(-2px);
+      box-shadow:0 18px 36px rgba(37,99,235,0.4);
     }
 
     .result{
       margin-top:16px;
       padding:16px;
-      border-radius:14px;
-      background:#0f172a;
-      border:1px solid #334155;
+      border-radius:16px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
       display:none;
-      line-height:1.6;
+      line-height:1.7;
+      color:#e2e8f0;
       word-break:break-word;
     }
 
     .back{
       text-align:center;
-      margin-top:28px;
+      margin-top:24px;
     }
 
     .back a{
-      color:#93c5fd;
+      display:inline-block;
       text-decoration:none;
+      color:white;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      padding:12px 18px;
+      border-radius:14px;
+      transition:.2s;
     }
 
-    @media(max-width:760px){
+    .back a:hover{
+      background:rgba(255,255,255,0.12);
+      transform:translateY(-2px);
+    }
+
+    @media (max-width:760px){
       .grid{
         grid-template-columns:1fr;
       }
@@ -213,20 +259,58 @@
 
         const data = await response.json();
 
-        if (!response.ok) {
-          result.innerHTML = `❌ ${data.error || 'Failed to analyze URL'}`;
-          return;
+        const stats = data.data?.attributes?.stats || {
+          harmless: 0,
+          suspicious: 0,
+          malicious: 0
+        };
+
+        let verdict = '';
+        let color = '';
+
+        if (stats.malicious > 0) {
+          verdict = '🚨 Dangerous';
+          color = '#ef4444';
+        } else if (stats.suspicious > 0) {
+          verdict = '⚠️ Suspicious';
+          color = '#f59e0b';
+        } else {
+          verdict = '✅ Safe';
+          color = '#22c55e';
         }
 
         result.innerHTML = `
-          <strong style="color:#4ade80;">✅ URL submitted successfully</strong><br>
-          VirusTotal has started the analysis.<br><br>
-          <small>ID: ${data.data.id}</small>
+          <div style="text-align:center;">
+
+            <div style="font-size:2rem;margin-bottom:10px;">🔍</div>
+
+            <h3 style="color:${color};margin-bottom:10px;">
+              ${verdict}
+            </h3>
+
+            <p style="color:#cbd5e1;line-height:1.6;">
+              Scan completed using VirusTotal threat intelligence.
+            </p>
+
+            <div style="
+              margin-top:16px;
+              text-align:left;
+              background:rgba(255,255,255,0.05);
+              padding:14px;
+              border-radius:12px;
+              border:1px solid rgba(255,255,255,0.08);
+            ">
+              🛡️ Harmless: <b>${stats.harmless}</b><br>
+              ⚠️ Suspicious: <b>${stats.suspicious}</b><br>
+              🚨 Malicious: <b>${stats.malicious}</b>
+            </div>
+
+          </div>
         `;
 
       } catch (error) {
 
-        result.innerHTML = '❌ Failed to contact VirusTotal';
+        result.innerHTML = '❌ Failed to analyze URL';
 
       }
 
@@ -266,11 +350,43 @@
 
         const stats = data.data.attributes.last_analysis_stats;
 
+        let verdict = '';
+        let color = '';
+
+        if (stats.malicious > 0) {
+          verdict = '🚨 Dangerous File';
+          color = '#ef4444';
+        } else if (stats.suspicious > 0) {
+          verdict = '⚠️ Suspicious File';
+          color = '#f59e0b';
+        } else {
+          verdict = '✅ Safe File';
+          color = '#22c55e';
+        }
+
         result.innerHTML = `
-          <strong style="color:#4ade80;">🔑 Hash Found</strong><br><br>
-          🚨 Malicious: <b>${stats.malicious}</b><br>
-          ⚠️ Suspicious: <b>${stats.suspicious}</b><br>
-          ✅ Harmless: <b>${stats.harmless}</b>
+          <div style="text-align:center;">
+
+            <div style="font-size:2rem;margin-bottom:10px;">🛡️</div>
+
+            <h3 style="color:${color};margin-bottom:10px;">
+              ${verdict}
+            </h3>
+
+            <div style="
+              margin-top:16px;
+              text-align:left;
+              background:rgba(255,255,255,0.05);
+              padding:14px;
+              border-radius:12px;
+              border:1px solid rgba(255,255,255,0.08);
+            ">
+              🛡️ Harmless: <b>${stats.harmless}</b><br>
+              ⚠️ Suspicious: <b>${stats.suspicious}</b><br>
+              🚨 Malicious: <b>${stats.malicious}</b>
+            </div>
+
+          </div>
         `;
 
       } catch (error) {
