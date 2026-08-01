@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Awareness Game | Hackathon 2026</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+
+      <div class="hero-copy">
+
+        <span class="eyebrow">Cybersecurity awareness for ALL</span>
+
+        <h1>Cybersecurity Awareness Game</h1>
+
+        <p class="lead">
+          Most teens are online every day, but many still do not know how to spot a scam until it is already too late.
+          This project turns that lesson into a short, friendly, interactive challenge that feels more like a game than a lecture.
+        </p>
+
+        <div class="hero-actions">
+          <a href="question.html" class="btn primary">🚀 Start the Challenge</a>
+          <a href="#features" class="btn secondary">See Features</a>
+          <a href="#toolkit" class="btn secondary">Open Cyber Toolkit</a>
+        </div>
+
+      </div>
+
+      <div class="hero-panel">
+
+        <div class="cyber-counter">
+
+          <div class="grid"></div>
+          <div class="radar"></div>
+
+          <div class="content">
+
+            <div class="live">
+              <span class="dot"></span>
+              LIVE
+            </div>
+
+            <h3>GLOBAL CYBER THREATS</h3>
+
+            <h1 id="attackCount">4,283,157</h1>
+
+            <p class="headline">
+              A cyberattack occurs every
+              <span>39 seconds</span>
+            </p>
+
+            <p class="subtext">
+              Over <strong>2,200 attacks every day</strong> target organizations worldwide.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- FEATURES SECTION -->
+    <section class="section" id="features">
+
+      <h2>What the experience includes</h2>
+
+      <div class="feature-grid">
+
+        <div class="feature">
+          <h3>🎯 Real-life scenarios</h3>
+          <p>Face phishing emails, fake links, QR scams, and social-engineering tricks that feel close to everyday life.</p>
+        </div>
+
+        <div class="feature">
+          <h3>🏆 Gamified progress</h3>
+          <p>Earn points, badges, and achievements that keep the learning experience engaging and encouraging.</p>
+        </div>
+
+        <div class="feature">
+          <h3>💡 Instant feedback</h3>
+          <p>Every choice is explained immediately so users learn the reason behind safe and unsafe actions.</p>
+        </div>
+
+        <div class="feature">
+          <h3>🛡 Practical habits</h3>
+          <p>Walk away with cybersecurity habits that can be used on phones, laptops, and social media accounts.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SAMPLE GAME SECTION -->
+    <section class="section" id="play">
+
+      <div class="game-panel">
+
+        <h2>Try a sample challenge</h2>
+
+        <p>
+          Your phone buzzes. A message says:
+          <em>“Your account will be locked in 10 minutes. Click here to verify now.”</em>
+        </p>
+
+        <div class="choices">
+          <button onclick="showResult('safe')">Click the link</button>
+          <button onclick="showResult('unsafe')">Report it and check the official app</button>
+          <button onclick="showResult('neutral')">Ask a trusted adult first</button>
+        </div>
+
+        <p id="result" class="result-box">
+          Pick the option that feels safest.
+        </p>
+
+        <div class="progress-bar">
+          <span id="progressBar"></span>
+        </div>
+
+        <p id="progressText">Progress: 40% complete</p>
+
+      </div>
+
+    </section>
+
+    <!-- IMPACT CARDS -->
+    <section class="section">
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>Why it works</h3>
+          <p>Interactive and relatable experiences are easier to remember than passive awareness lectures.</p>
+        </div>
+
+        <div class="card">
+          <h3>What it builds</h3>
+          <p>Confidence to recognize scams, fake websites, suspicious messages, and unsafe online behavior.</p>
+        </div>
+
+        <div class="card">
+          <h3>Community impact</h3>
+          <p>Supports digital literacy, safer habits, and stronger cybersecurity awareness among students and families.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CYBER TOOLKIT SECTION -->
+    <section class="section" id="toolkit">
+
+      <h2>🔍 Cyber Security Toolkit</h2>
+
+      <p class="section-lead">
+        Learning is important, but real protection also needs practical tools.
+        This toolkit integrates VirusTotal-based analysis to inspect suspicious content.
+      </p>
+
+      <div class="feature-grid">
+
+        <div class="feature">
+          <h3>🌐 URL Scanner</h3>
+          <p>Analyze suspicious websites before opening them and check for malicious detections.</p>
+        </div>
+
+        <div class="feature">
+          <h3>🔑 Hash Checker</h3>
+          <p>Search MD5 or SHA256 hashes against VirusTotal to verify file reputation.</p>
+        </div>
+
+        <div class="feature">
+          <h3>🛡 Threat Awareness</h3>
+          <p>Combine cybersecurity education with practical defense tools in one platform.</p>
+        </div>
+
+      </div>
+
+      <div style="text-align:center; margin-top:24px;">
+        <a href="question.html#toolkit" class="btn primary">
+          Launch Cyber Toolkit
+        </a>
+      </div>
+
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section cta-block">
+
+      <h2>
+        <strong>Test your cyber knowledge before the hacker does</strong>
+      </h2>
+
+      <p>
+        Learn, practice, and defend yourself against phishing, scams, weak passwords, and unsafe links.
+      </p>
+
+      <a href="question.html" class="btn primary">
+        🛡 Start the Full Challenge
+      </a>
+
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>🛡 Cybersecurity Awareness Game © 2026</p>
+    <p>Built by Koustav & Pranshu for Hackathon 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

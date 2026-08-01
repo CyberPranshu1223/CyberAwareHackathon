@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Quiz | Hackathon 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#020617;
+      color:white;
+      min-height:100vh;
+      overflow-x:hidden;
+      padding:30px 16px;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(circle at 20% 20%,rgba(37,99,235,0.18),transparent 25%),
+        radial-gradient(circle at 80% 30%,rgba(6,182,212,0.15),transparent 25%),
+        radial-gradient(circle at 50% 80%,rgba(124,58,237,0.12),transparent 25%);
+      z-index:-1;
+    }
+
+    .container{
+      max-width:850px;
+      margin:auto;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:24px;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      font-family:'Orbitron',sans-serif;
+      color:#bfdbfe;
+      letter-spacing:1px;
+    }
+
+    .nav-buttons{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .nav-btn{
+      text-decoration:none;
+      color:white;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      padding:12px 16px;
+      border-radius:14px;
+      transition:.2s;
+      font-size:.95rem;
+    }
+
+    .nav-btn:hover{
+      background:rgba(255,255,255,0.12);
+      transform:translateY(-2px);
+    }
+
+    .quiz-card{
+      background:rgba(15,23,42,0.82);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:28px;
+      padding:28px;
+      backdrop-filter:blur(18px);
+      box-shadow:0 24px 60px rgba(0,0,0,0.45);
+    }
+
+    .header{
+      text-align:center;
+      margin-bottom:24px;
+    }
+
+    .header h1{
+      font-family:'Orbitron',sans-serif;
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    .header p{
+      color:#94a3b8;
+    }
+
+    .stats{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:22px;
+      flex-wrap:wrap;
+    }
+
+    .stat{
+      flex:1;
+      min-width:140px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:16px;
+      text-align:center;
+    }
+
+    .stat .label{
+      color:#94a3b8;
+      font-size:.9rem;
+      margin-bottom:6px;
+    }
+
+    .stat .value{
+      font-size:1.2rem;
+      font-weight:700;
+    }
+
+    .progress-track{
+      width:100%;
+      height:12px;
+      background:rgba(255,255,255,0.08);
+      border-radius:999px;
+      overflow:hidden;
+      margin-bottom:26px;
+    }
+
+    .progress-fill{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg,#2563eb,#06b6d4,#7c3aed);
+      border-radius:999px;
+      transition:width .35s ease;
+    }
+
+    .question-box{
+      margin-bottom:22px;
+    }
+
+    .question-box h2{
+      font-size:1.35rem;
+      line-height:1.5;
+    }
+
+    .options{
+      display:grid;
+      gap:14px;
+    }
+
+    .options button{
+      width:100%;
+      text-align:left;
+      padding:18px 18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.08);
+      background:rgba(255,255,255,0.05);
+      color:white;
+      cursor:pointer;
+      transition:.22s;
+      font-size:1rem;
+    }
+
+    .options button:hover{
+      background:rgba(37,99,235,0.16);
+      border-color:rgba(96,165,250,0.35);
+      transform:translateY(-2px);
+    }
+
+    .options button.correct{
+      background:rgba(34,197,94,0.18);
+      border-color:rgba(34,197,94,0.45);
+    }
+
+    .options button.wrong{
+      background:rgba(239,68,68,0.18);
+      border-color:rgba(239,68,68,0.45);
+    }
+
+    .feedback{
+      display:none;
+      margin-top:20px;
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      line-height:1.7;
+    }
+
+    .actions{
+      margin-top:22px;
+      display:flex;
+      justify-content:flex-end;
+    }
+
+    .next-btn{
+      display:none;
+      padding:14px 22px;
+      border:none;
+      border-radius:16px;
+      background:linear-gradient(135deg,#2563eb,#06b6d4);
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      transition:.2s;
+      box-shadow:0 14px 30px rgba(37,99,235,0.28);
+    }
+
+    .next-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 36px rgba(37,99,235,0.4);
+    }
+
+    .result-card{
+      text-align:center;
+      padding:10px 0;
+    }
+
+    .result-card .emoji{
+      font-size:3rem;
+      margin-bottom:10px;
+    }
+
+    .result-card h2{
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    .result-card p{
+      color:#cbd5e1;
+      margin-bottom:12px;
+    }
+
+    .result-badges{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin:18px 0 24px;
+    }
+
+    .badge{
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      font-weight:600;
+    }
+
+    .result-actions{
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .primary-link{
+      text-decoration:none;
+      color:white;
+      padding:14px 22px;
+      border-radius:16px;
+      background:linear-gradient(135deg,#2563eb,#06b6d4);
+      font-weight:700;
+      box-shadow:0 14px 30px rgba(37,99,235,0.28);
+    }
+
+    .secondary-link{
+      text-decoration:none;
+      color:white;
+      padding:14px 22px;
+      border-radius:16px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      font-weight:600;
+    }
+
+    @media (max-width:640px){
+
+      .quiz-card{
+        padding:22px;
+      }
+
+      .header h1{
+        font-size:1.7rem;
+      }
+
+      .question-box h2{
+        font-size:1.2rem;
+      }
+
+      .options button{
+        padding:16px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="topbar">
+      <div class="brand">🛡 CYBER QUIZ</div>
+
+      <div class="nav-buttons">
+        <a href="index.html" class="nav-btn">🏠 Home</a>
+        <a href="toolkit.html" class="nav-btn">🔍 Toolkit</a>
+      </div>
+    </div>
+
+    <div class="quiz-card">
+
+      <div class="header">
+        <h1>Cybersecurity Awareness Challenge</h1>
+        <p>Answer real-world cybersecurity scenarios and improve your digital safety skills.</p>
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <div class="label">Progress</div>
+          <div class="value" id="progress">Question 1/15</div>
+        </div>
+
+        <div class="stat">
+          <div class="label">Score</div>
+          <div class="value" id="score">0</div>
+        </div>
+
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-box">
+        <h2 id="question">Loading question...</h2>
+      </div>
+
+      <div class="options" id="options"></div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="actions">
+        <button class="next-btn" id="nextBtn">Next Question →</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="question.js"></script>
+  <script src="game.js"></script>
+
+</body>
+</html>
